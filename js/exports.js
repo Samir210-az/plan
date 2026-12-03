@@ -77,7 +77,7 @@
       '<div class="sig">Mərkəz müdiri: ______________________ &nbsp; İmza: ____________ &nbsp; Tarix: ____________</div></div>';
   }
 
-  var CENTER = 'AN Psixoloji Dəstək və Reabilitasiya Mərkəzi';
+  var CENTER = 'SECURITY GROUP';
   function brandRow() {
     return '<div class="brandrow">' + B.logo(56) + '<p class="center">' + CENTER + '</p></div>';
   }
@@ -215,7 +215,7 @@
 
   function wrap(title, body) {
     return '<!DOCTYPE html><html lang="az"><head><meta charset="UTF-8"><title>' + esc(title) + '</title><style>' + CSS + '</style></head><body>' + body +
-      '<footer>AN Psixoloji Dəstək və Reabilitasiya Mərkəzi. Bu plan mütəxəssis nəzarəti altında tətbiq olunmalıdır; uşağın vəziyyəti dəyişdikdə plan yenidən nəzərdən keçirilir.</footer></body></html>';
+      '<footer>SECURITY GROUP. Bu plan mütəxəssis nəzarəti altında tətbiq olunmalıdır; uşağın vəziyyəti dəyişdikdə plan yenidən nəzərdən keçirilir.</footer></body></html>';
   }
 
   function fullHtml(form, cycle, bank) {
