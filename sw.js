@@ -1,4 +1,4 @@
-const CACHE = 'plan-v1';
+const CACHE = 'plan-v2';
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', 'index.html', 'img/icon-192.png', 'img/icon-512.png'])));
