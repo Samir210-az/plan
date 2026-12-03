@@ -157,12 +157,12 @@ test('UI: təsdiq gözlənilir, müdir təsdiqləyir, ixrac sənədində əks ol
   assert.match(d.getElementById('approvalBlock').textContent, /Təsdiq gözlənilir/);
   const st = JSON.parse(w.localStorage.getItem('an_rehab_v2'));
   const cy0 = Object.values(st.children)[0].cycles[0];
-  d.getElementById('apprName').value = 'Nahidə Axundova';
+  d.getElementById('apprName').value = 'Leyla Məmmədova';
   d.querySelector('[data-action="approve"]').click();
   await wait(100);
-  assert.match(d.getElementById('approvalBlock').textContent, /Təsdiq edilib.*Nahidə Axundova/);
+  assert.match(d.getElementById('approvalBlock').textContent, /Təsdiq edilib.*Leyla Məmmədova/);
   const cy1 = Object.values(JSON.parse(w.localStorage.getItem('an_rehab_v2')).children)[0].cycles[0];
-  assert.strictEqual(cy1.approval.by, 'Nahidə Axundova');
+  assert.strictEqual(cy1.approval.by, 'Leyla Məmmədova');
   assert.ok(!cy0.approval);
   d.querySelector('[data-action="unapprove"]').click();
   await wait(100);

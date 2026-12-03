@@ -261,13 +261,13 @@ test('ixrac: təsdiq bloku və səhifə boşluğu yaradan qaydalar', () => {
 
 test('ixrac başlığı: uşaq, yaş, mərkəz və mütəxəssis adı', () => {
   const X = require('../js/exports.js');
-  const f = { ad: 'Həsən', soyad: 'Həsənov', dogum: '2018-10-18', kurator: 'Axundova Nahidə', diaqnoz: 'Autizm', baslama: '2026-11-01' };
+  const f = { ad: 'Həsən', soyad: 'Həsənov', dogum: '2018-10-18', kurator: 'Məmmədova Leyla', diaqnoz: 'Autizm', baslama: '2026-11-01' };
   const plan = E.generate(f, demo, { catalog: {}, today: '2026-10-02' });
   const html = X.fullHtml(f, { n: 1, plan, log: {}, results: {} }, demo);
-  assert.match(html, /AN Psixoloji Dəstək və Reabilitasiya Mərkəzi/);
+  assert.match(html, /SECURITY GROUP/);
   assert.match(html, /Həsən Həsənov, 8 yaş · Reabilitasiya Planı/);
   assert.strictEqual((html.match(/class="appr /g) || []).length, 1, 'təsdiq bloku yalnız planın başında olur');
-  assert.match(html, /Kurator mütəxəssis: <b>Axundova Nahidə<\/b>/);
+  assert.match(html, /Kurator mütəxəssis: <b>Məmmədova Leyla<\/b>/);
 });
 
 test('mütəxəssis planı: yalnız seçilmiş mütəxəssis və həftə, hər seans ayrıca', () => {
@@ -324,7 +324,7 @@ test('loqo: bütün çıxarışların başlığında və hər seans səhifəsind
 test('imza: yalnız təhlükəsiz PNG data URL çapa düşür', () => {
   const X = require('../js/exports.js');
   const png = 'data:image/png;base64,iVBORw0KGgo=';
-  assert.match(X.approvalHtml({ approval: { by: 'Nahidə A', at: '2026-10-02', sig: png } }), /<img class="sigimg" alt="İmza" src="data:image\/png;base64,iVBORw0KGgo="/);
+  assert.match(X.approvalHtml({ approval: { by: 'Leyla M', at: '2026-10-02', sig: png } }), /<img class="sigimg" alt="İmza" src="data:image\/png;base64,iVBORw0KGgo="/);
   const bad = X.approvalHtml({ approval: { by: 'N A', at: '2026-10-02', sig: 'javascript:alert(1)' } });
   assert.ok(!/<img/.test(bad) && /______/.test(bad));
   assert.ok(!/<img/.test(X.approvalHtml({ approval: { by: 'N A', at: '2026-10-02', sig: 'data:image/png;base64,"><script>' } })));

@@ -1,6 +1,6 @@
 # Fərdi Reabilitasiya Planı Generatoru
 
-AN Psixoloji Dəstək və Reabilitasiya Mərkəzi üçün 30 günlük fərdi plan alətidir. Plan qaydalara əsaslanır, süni intellektdən istifadə etmir.
+SECURITY GROUP üçün 30 günlük fərdi plan alətidir. Plan qaydalara əsaslanır, süni intellektdən istifadə etmir.
 
 ## Plan necə qurulur
 
